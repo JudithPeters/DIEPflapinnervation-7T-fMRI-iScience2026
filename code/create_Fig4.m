@@ -8,6 +8,13 @@
 
 clear; clc
 load("data_Fig4.mat", "Fig4", "pars")
+% Variable : Content
+% `Fig4.mean`, `Fig4.sem` : panel (stimulated site: `NA`, `MU`, `CN`, `LL`) × group (`DIEP+`, `DIEP-`) × site cluster on the x-axis; activity is expressed relative to the cluster of the stimulated site (= 0); `NaN` where a panel shows two clusters only
+% `Fig4.Xcond`, `Fig4.Xlabels` : site clusters shown per panel, as indices into `pars.Cnms` and as labels
+% `Fig4.panelTitles`, `Fig4.stimC` : stimulated site per panel, as label and as index into `pars.Cnms`
+% `Fig4.ixCentre` : x-axis position of the stimulated-site cluster per panel
+% `Fig4.centreSEM`, `Fig4.n` : centring flag for the SEM; n per group
+% `pars` : as above, plus `nG` (number of groups plotted) and `Tyi`
 
 h = figure('Units', 'centimeters', 'Position', [0 0 60 10], 'PaperPositionMode', 'auto');
 movegui(h, 'center')
