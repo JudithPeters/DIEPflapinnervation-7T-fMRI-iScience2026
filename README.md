@@ -1,49 +1,76 @@
 # Innervated breast reconstruction restores breast representations in the brain: a 7T fMRI study
 
-Code and data to reproduce the figures of:
+Code and data to reproduce Figures 3A, 3B and 4 of:
 
 > Bubberman J*, van den Hurk J*..., Peters J. *Innervated breast reconstruction restores breast representations in the brain: a 7T functional MRI study.* iScience (2026). DOI: [to be added]
 
 ## Contents
 
 ```
-data/        processed, de-identified data used for the figures (.mat)
-code/        MATLAB scripts, one per figure (fig2_mvpa.m, fig3_selectivity_size.m, fig4_dropoff.m, ...)
-figures/     output folder (created by the scripts)
+code/
+  create_Fig3A_Fig3B.m    Figure 3A (bar plots) and Figure 3B (pie charts)
+  create_Fig4.m           Figure 4 (line plots)
+data/
+  data_Fig3A_Fig3B.mat    input of create_Fig3A_Fig3B.m
+  data_Fig4.mat           input of create_Fig4.m
+figures/
+  Fig3A.tiff              output of create_Fig3A_Fig3B.m
+  Fig3B.tiff              output of create_Fig3A_Fig3B.m
+  Figure4.tiff            output of create_Fig4.m
+LICENSE                   MIT License (code)
 ```
+
+## Abbreviations
+
+| Abbreviation | Meaning |
+|---|---|
+| `NA` | stimulation site: nipple–areola complex of the operated breast |
+| `MU` | stimulation site: medial upper quadrant of the operated breast |
+| `LL` | stimulation site: lateral lower quadrant of the operated breast |
+| `CN` | stimulation site: contralateral nipple–areola complex (non-operated breast) |
+| `DIEP+` | group with innervated DIEP flap reconstruction |
+| `DIEP-` | group with non-innervated DIEP flap reconstruction |
+| `Mast` | group with mastectomy without reconstruction |
+| DIEP | deep inferior epigastric perforator |
+| S1 | primary somatosensory cortex |
+| Site cluster | S1 cluster assigned to one stimulation site |
+| SE, SEM | standard error (of the mean) |
+| 7T fMRI | functional magnetic resonance imaging at 7 Tesla |
 
 ## Data
 
-`data/` contains the subject-level summary measures entering the statistics and figures: Semmes–Weinstein monofilament (SWM) scores, S1 site-cluster activity, selectivity and size per stimulation site (NA, MU, LL, CN), MVPA classification accuracies, and representational dissimilarity matrices. Group labels: `Mastectomy`, `DIEPmin` (non-innervated DIEP flap), `DIEPplus` (innervated DIEP flap).
+`data/` contains the processed, de-identified group-level summary statistics (mean and standard error per group) that are plotted in the figures, for the S1 site clusters of the four stimulation sites in the two reconstruction groups (`DIEP+`, `DIEP-`). MAT-files are saved in v7.3 (HDF5) format.
+`data_Fig3A_Fig3B.mat`
+`data_Fig4.mat`
 
-Raw and preprocessed fMRI data cannot be shared publically: under the medical-ethical approval for this study we are legally restricted from distributing patient-sensitive data. Requests for additional data can be addressed to the corresponding author and will be evaluated under the applicable ethical and legal frameworks.
+Raw and preprocessed fMRI data cannot be shared publicly: under the medical-ethical approval for this study we are legally restricted from distributing patient-sensitive data. Requests for additional data can be addressed to the corresponding author and will be evaluated under the applicable ethical and legal frameworks.
 
 ## Requirements
 
-MATLAB. No other toolboxes are required. Tested on MATLAB version 2026a
+MATLAB R2023b or later (`piechart` and the named `colororder` palette used for Figure 3B were introduced in R2023b). No toolboxes are required. Tested on MATLAB R2026a.
 
 ## Usage
 
-```matlab
-cd code
-make_all_figures        % runs every figure script, writes to ../figures
-fig3_selectivity_size   % or run a single figure
-```
+The scripts load their MAT-file by name and save the TIFF to the current folder, so `data/` has to be on the MATLAB path:
 
-Permutation tests use a fixed random seed (`rng(1)`), so reported P values are reproduced exactly.
+```matlab
+% from the repository root
+addpath(fullfile(pwd,'code'), fullfile(pwd,'data'))
+cd figures              % output is written to the current folder
+create_Fig3A_Fig3B      % writes Fig3A.tiff and Fig3B.tiff
+create_Fig4             % writes Figure4.tiff (starts with clear; clc)
+```
 
 ## Figure–script map
 
-| Figure | Script | Content |
-|---|---|---|
-| Fig. 2 | `fig2_mvpa.m` | MVPA classification accuracies per group and site pair |
-| Fig. 3 | `fig3_selectivity_size.m` | Cluster selectivity and size distributions (ILR balances) |
-| Fig. 4 | `fig4_dropoff.m` | Response drop-off from stimulated to remote clusters |
-| Suppl. Fig. 1 | `sfig1_rdm.m` | RDMs, group comparison, Kendall's τA |
-| Suppl. Figs. 2–4 | `sfig2_4_*.m` | Cluster size, activity and selectivity details |
+| Figure | Script | Data | Output | Content |
+|---|---|---|---|---|
+| Fig. 3A | `create_Fig3A_Fig3B.m` | `data_Fig3A_Fig3B.mat` | `Fig3A.tiff` | Selectivity and normalised activity of the S1 site clusters per stimulation site, `DIEP+` vs `DIEP-` (mean ± SE) |
+| Fig. 3B | `create_Fig3A_Fig3B.m` | `data_Fig3A_Fig3B.mat` | `Fig3B.tiff` | Relative size (%) of the S1 site clusters, one pie chart per group |
+| Fig. 4 | `create_Fig4.m` | `data_Fig4.mat` | `Figure4.tiff` | Decline of S1 cluster responses from the stimulated site cluster to remote site clusters, one panel per stimulated site, `DIEP+` vs `DIEP-` (mean ± SEM) |
 
 ## License and citation
 
-Code: MIT License. Data: CC BY 4.0. Please cite the paper above when using this material.
+Code: MIT License (see `LICENSE`). Data: CC BY 4.0. Please cite the paper above when using this material.
 
 Contact: Judith Peters, Maastricht University — j.peters at maastrichtuniversity.nl
