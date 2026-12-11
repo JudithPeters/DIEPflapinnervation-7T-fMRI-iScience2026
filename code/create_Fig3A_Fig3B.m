@@ -6,6 +6,10 @@
 % SPDX-License-Identifier: MIT
 
 load('data_Fig3A_Fig3B.mat',"pars","CxGrxMnSexVars")
+% Variable | Content |
+%`CxGrxMnSexVars` | conditions × groups × mean/SE × variables: site (`NA`, `LL`, `MU`, `CN`) × group (`DIEP+`, `DIEP-`) × statistic (1 = mean, 2 = SE) × variable (1 = selectivity, 2 = normalised activity, 3 = cluster size in %) |
+%`pars` | struct | labels and plot settings: `Cnms` (site labels), `Groups` (group labels), `colG` (RGB colour per group), `vartys` (variable labels) |
+
 
 varYlims=[.17 .28; .04 .105]; 
 varYticks={.2:.05:.3,.05:.025:.1};
